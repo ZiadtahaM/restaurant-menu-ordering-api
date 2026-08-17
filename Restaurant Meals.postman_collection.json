@@ -1,0 +1,264 @@
+{
+  "info": {
+    "_postman_id": "53ebbf0c-03d8-413d-aae5-19ab032fc27d",
+    "name": "Restaurant Meals",
+    "description": "Restaurant Meals",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "38074522"
+  },
+  "item": [
+    {
+      "name": "Meals",
+      "item": [
+        {
+          "name": "Read Operations",
+          "item": [
+            {
+              "name": "get all",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/meals",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "meals"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "get all meals paginated",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/meals?page=1&limit=5",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "meals"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "5"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Filter by Price Range",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/meals?minPrice=10&maxPrice=50",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "meals"
+                  ],
+                  "query": [
+                    {
+                      "key": "minPrice",
+                      "value": "10"
+                    },
+                    {
+                      "key": "maxPrice",
+                      "value": "50"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get Meal by ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/meals/${id}",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "meals",
+                    "${id}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Create & Update",
+          "item": [
+            {
+              "name": "create meal",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Grilled Chicken\",\r\n  \"description\": \"Tender grilled chicken with herbs and spices\",\r\n  \"price\": 28.5,\r\n  \"category\": \"main\",\r\n  \"image\": \"https://example.com/chicken.jpg\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:4000/meals",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "4000",
+                  "path": [
+                    "meals"
+                  ]
+                },
+                "description": "{  \n\"name\": \"Grilled Chicken\",  \n\"description\": \"Tender grilled chicken with herbs and spices\",  \n\"price\": 28.5,  \n\"category\": \"main\",  \n\"image\": \"https://example.com/chicken.jpg\"  \n}"
+              },
+              "response": []
+            },
+            {
+              "name": "Update Meal",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"price\": 39.99\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}eUrl}/meals/{{mealId}}\n",
+                  "host": [
+                    "{{baseURL}}eUrl}"
+                  ],
+                  "path": [
+                    "meals",
+                    "{{mealId}}\n"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Full Meal",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Premium Grilled Salmon\",\r\n  \"description\": \"Upgraded recipe with truffle oil and seasonal vegetables\",\r\n  \"price\": 45.00,\r\n  \"category\": \"main\",\r\n  \"isAvailable\": true\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}}/meals/{{mealId}}\n",
+                  "host": [
+                    "{{baseURL}}}"
+                  ],
+                  "path": [
+                    "meals",
+                    "{{mealId}}\n"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update Availability",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"isAvailable\": false\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}}/meals/{{mealId}}\n",
+                  "host": [
+                    "{{baseURL}}}"
+                  ],
+                  "path": [
+                    "meals",
+                    "{{mealId}}\n"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Delete Operations",
+          "item": [
+            {
+              "name": "hard delete",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "\r\n"
+                },
+                "url": {
+                  "raw": "{{baseURL}}}/meals/{{mealId}}\n",
+                  "host": [
+                    "{{baseURL}}}"
+                  ],
+                  "path": [
+                    "meals",
+                    "{{mealId}}\n"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseURL",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "mealId",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
