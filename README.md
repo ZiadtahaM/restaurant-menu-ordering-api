@@ -1,20 +1,27 @@
 # Restaurant Menu Ordering API
 
-This repository contains Postman collections for a restaurant menu and ordering API. The collections document request examples and are useful as a client-integration or API-testing artifact.
+A REST API for managing restaurant menus and customer orders.
 
-## Included artifacts
+## What it does
+This application provides endpoints to query available menu items and place new orders. It connects to a PostgreSQL database using Prisma ORM to persist menu and order data.
 
-| File | Purpose |
-|---|---|
-| `New Collection.postman_collection.json` | Postman collection export |
-| `Restaurant Meals.postman_collection.json` | Meal-oriented request collection |
-| `collection.json` | Additional collection data |
+## Tech
+- Node.js
+- Express
+- TypeScript
+- PostgreSQL
+- Prisma
 
-## How to use
+## Architecture
+```mermaid
+flowchart TD
+    A[Client] -->|HTTP POST/GET| B[Express server]
+    B -->|Prisma queries| C[(PostgreSQL database)]
+```
 
-Import one collection into Postman, configure the target base URL and any required environment variables, then execute requests against a separately running API service. The backend source and production credentials are not included in this repository.
-
-## Security note
-
-Store API URLs, authentication tokens, and payment/ordering credentials in a local Postman environment that is excluded from version control. Do not commit live customer details or production tokens to collection exports.
-
+## Getting started
+```bash
+npm install
+npx prisma generate
+npm run dev
+```
