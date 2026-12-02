@@ -1,5 +1,9 @@
 # Restaurant Menu Ordering API
 
+## Live Demo
+
+https://restaurant-menu-ordering-api.vercel.app/menu (API; seeded menu data)
+
 A REST API for managing restaurant menus and customer orders.
 
 ## What it does
